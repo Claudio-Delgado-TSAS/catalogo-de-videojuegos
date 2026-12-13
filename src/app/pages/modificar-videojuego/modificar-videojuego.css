@@ -34,3 +34,24 @@ mat-form-field {
 .error {
   color: #d32f2f;
 }
+.campo-imagen {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.vista-previa {
+  margin: 16px 0;
+}
+
+.vista-previa img {
+  width: 100%;
+  height: 250px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.error {
+  color: #f44336;
+}

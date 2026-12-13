@@ -50,7 +50,15 @@
 
         <mat-form-field appearance="outline">
           <mat-label>Clasificación</mat-label>
-          <input matInput type="text" formControlName="clasificacion">
+
+          <mat-select formControlName="clasificacion">
+            <mat-option value="E">E - Para todos</mat-option>
+            <mat-option value="E10+">E10+ - Mayores de 10 años</mat-option>
+            <mat-option value="T">T - Adolescentes (13+)</mat-option>
+            <mat-option value="M">M - Adultos (17+)</mat-option>
+            <mat-option value="AO">AO - Solo adultos (18+)</mat-option>
+            <mat-option value="RP">RP - Clasificación pendiente</mat-option>
+          </mat-select>
 
           @if (formulario.get('clasificacion')?.touched && formulario.get('clasificacion')?.invalid) {
             <mat-error>La clasificación es obligatoria.</mat-error>
@@ -66,9 +74,33 @@
           }
         </mat-form-field>
 
+        <div class="campo-imagen">
+          <label for="imagen">Imagen del videojuego *</label>
+
+          <input
+            id="imagen"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            (change)="seleccionarImagen($event)"
+            required>
+
+          <small>Formatos permitidos: JPG, PNG y WebP. Máximo 5 MB.</small>
+        </div>
+
+        @if (vistaPrevia) {
+          <div class="vista-previa">
+            <p>Vista previa:</p>
+            <img [src]="vistaPrevia" alt="Vista previa de la portada">
+          </div>
+        }
+
         @if (errorMensaje) {
           <p class="error">{{ errorMensaje }}</p>
         }
+
+        <p class="nota-obligatorios">
+          * Los campos marcados con asterisco son obligatorios.
+        </p>
 
         <div class="acciones">
           <button
@@ -83,7 +115,6 @@
             Cancelar
           </a>
         </div>
-
 
       </form>
     </mat-card-content>

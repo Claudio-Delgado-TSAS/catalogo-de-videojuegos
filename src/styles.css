@@ -1,1 +1,107 @@
-/* You can add global styles to this file, and also import other style files */
+
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap');
+
+* {
+  font-family: 'Ubuntu', sans-serif;
+}
+
+body {
+  background-color: #D3D3D3;
+}
+
+.mat-mdc-card {
+  background-color: #C3C3C3 !important;
+  color: #202020;
+}
+
+body.modo-oscuro {
+  background-color: #171D25;
+  color: #ffffff;
+}
+
+body.modo-oscuro .mat-mdc-card {
+  background-color: #1E2C3E !important;
+  color: #ffffff;
+}
+
+body.modo-oscuro .mat-mdc-card-title,
+body.modo-oscuro .mat-mdc-card-subtitle,
+body.modo-oscuro .mat-mdc-card-content,
+body.modo-oscuro .mat-mdc-card-content p,
+body.modo-oscuro p,
+body.modo-oscuro label,
+body.modo-oscuro small {
+  color: #ffffff;
+}
+
+body.modo-oscuro .mat-mdc-form-field {
+  --mdc-outlined-text-field-input-text-color: #ffffff;
+  --mdc-outlined-text-field-label-text-color: #cccccc;
+  --mdc-outlined-text-field-outline-color: #888888;
+}
+
+body.modo-oscuro input,
+body.modo-oscuro textarea,
+body.modo-oscuro .mat-mdc-input-element {
+  color: #ffffff !important;
+  caret-color: #ffffff;
+}
+
+body.modo-oscuro .mat-mdc-select-value,
+body.modo-oscuro .mat-mdc-select-arrow {
+  color: #ffffff !important;
+}
+
+body.modo-oscuro .mat-mdc-floating-label {
+  color: #cccccc !important;
+}
+
+body.modo-oscuro .cdk-overlay-container .mat-mdc-select-panel,
+body.modo-oscuro .cdk-overlay-container .mdc-menu-surface {
+  background-color: #1E2C3E !important;
+  background: #1E2C3E !important;
+}
+
+body.modo-oscuro .cdk-overlay-container .mat-mdc-option {
+  background-color: #1E2C3E !important;
+  color: #ffffff !important;
+}
+
+body.modo-oscuro .cdk-overlay-container .mat-mdc-option .mdc-list-item__primary-text {
+  color: #ffffff !important;
+}
+
+body.modo-oscuro .cdk-overlay-container .mat-mdc-option:hover {
+  background-color: #34465d !important;
+}
+
+body.modo-oscuro .cdk-overlay-container .mat-mdc-option.mdc-list-item--selected {
+  background-color: #3f51b5 !important;
+}
+
+.acciones {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+body.modo-oscuro .acciones button {
+  background-color: #3f51b5 !important;
+  color: #ffffff !important;
+}
+
+body.modo-oscuro .acciones a {
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+body.modo-oscuro .acciones .mdc-button__label {
+  color: #ffffff !important;
+}
+
+body.modo-oscuro .separador-catalogo {
+  background-color: #ffffff !important;
+}

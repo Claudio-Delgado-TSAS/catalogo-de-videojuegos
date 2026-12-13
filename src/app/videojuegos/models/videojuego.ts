@@ -6,4 +6,5 @@ export interface videojuego {
     genero: string;
     plataforma: string;
     precio: number;
+    imagen: string;
 }

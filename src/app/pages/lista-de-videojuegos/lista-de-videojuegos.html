@@ -1,54 +1,111 @@
+
 <div class="pagina-videojuegos">
 
   <div class="barra-acciones">
-    @if (authService.estaLogueado()) {
-      <button mat-raised-button (click)="cerrarSesion()">
-        <mat-icon>logout</mat-icon>
-        Cerrar sesión
-      </button>
-    } @else {
-      <a mat-raised-button color="primary" routerLink="/login">
-        <mat-icon>login</mat-icon>
-        Iniciar sesión para ver más detalles
-      </a>
-    }
 
-    @if (esAdmin()) {
-      <a mat-raised-button color="primary" routerLink="/videojuegos/agregar">
-        <mat-icon>add</mat-icon>
-        Agregar videojuego
-      </a>
-    }
+    <div class="acciones-izquierda">
+      @if (authService.estaLogueado()) {
+        <button mat-raised-button (click)="cerrarSesion()">
+          <mat-icon>logout</mat-icon>
+          Cerrar sesión
+        </button>
+      } @else {
+        <a mat-raised-button color="primary" routerLink="/login">
+          <mat-icon>login</mat-icon>
+          Iniciar sesión para ver más detalles
+        </a>
+      }
+
+      @if (esAdmin()) {
+        <a mat-raised-button color="primary" routerLink="/videojuegos/agregar">
+          <mat-icon>add</mat-icon>
+          Agregar videojuego
+        </a>
+      }
+    </div>
+
+    <button mat-raised-button color="primary"
+            appModoOscuro class="boton-tema"
+            aria-label="Cambiar modo de pantalla">
+      <mat-icon>dark_mode</mat-icon>
+    </button>
+
   </div>
 
   <h2>Catálogo de videojuegos</h2>
+  <hr class="separador-catalogo">
 
   <div class="lista-tarjetas">
+
     @for (videojuego of videojuegos(); track videojuego.id) {
       <mat-card class="tarjeta-videojuego">
+
+        <!-- PORTADA -->
+        @if (videojuego.imagen) {
+          <div class="contenedor-imagen">
+            <img
+              [src]="videojuego.imagen"
+              [alt]="'Portada de ' + videojuego.nombre"
+              class="imagen-videojuego">
+          </div>
+        }
+
+        <!-- INFORMACIÓN -->
         <mat-card-header>
           <mat-card-title>{{ videojuego.nombre }}</mat-card-title>
         </mat-card-header>
 
         <mat-card-content>
-          <p>Género: {{ videojuego.genero }}</p>
-          <p>Plataforma: {{ videojuego.plataforma }}</p>
 
+          <!-- ETIQUETAS -->
+          <div class="etiquetas">
+
+            <span class="etiqueta etiqueta-genero">
+              {{ videojuego.genero }}
+            </span>
+
+            <span class="etiqueta etiqueta-plataforma">
+              {{ videojuego.plataforma }}
+            </span>
+
+            @if (authService.estaLogueado()) {
+              <span class="etiqueta etiqueta-clasificacion">
+                {{ videojuego.clasificacion }}
+              </span>
+            }
+
+          </div>
+
+          <!-- DETALLES PARA USUARIOS LOGUEADOS -->
           @if (authService.estaLogueado()) {
+
+            <div class="contenedor-descripcion">
+
+              <p class="descripcion" [class.expandida]="videojuego.expandida">
+                {{ videojuego.descripcion }}
+              </p>
+
+              <button
+                class="boton-ver-mas"
+                (click)="videojuego.expandida = !videojuego.expandida">
+                {{ videojuego.expandida ? 'Ver menos' : 'Ver más' }}
+              </button>
+
+            </div>
+
             @if (videojuego.precio > 0) {
-             <p>Precio: {{ videojuego.precio | currency:'ARS' }}</p>
-              } @else {
-                <p>Gratis</p>
-              }
-            <p>Descripción: {{ videojuego.descripcion }}</p>
+              <p class="precio">
+                {{ videojuego.precio | currency:'ARS' }}
+              </p>
+            } @else {
+              <p class="precio">Gratis</p>
+            }
+
           }
 
+          <!-- BOTONES DEL ADMINISTRADOR -->
           @if (esAdmin()) {
             <div class="acciones-tarjeta">
-              <button mat-raised-button color="warn" (click)="eliminar(videojuego.id)">
-                <mat-icon>delete</mat-icon>
-                Eliminar
-              </button>
 
               <a
                 mat-raised-button
@@ -57,11 +114,23 @@
                 <mat-icon>edit</mat-icon>
                 Modificar
               </a>
+
+              <button
+                mat-raised-button
+                class="boton-eliminar"
+                (click)="eliminar(videojuego.id)">
+                <mat-icon>delete</mat-icon>
+                Eliminar
+              </button>
+
             </div>
           }
+
         </mat-card-content>
+
       </mat-card>
     }
+
   </div>
 
 </div>

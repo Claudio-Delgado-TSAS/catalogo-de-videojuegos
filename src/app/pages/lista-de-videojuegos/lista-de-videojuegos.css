@@ -7,9 +7,41 @@
 .barra-acciones {
   display: flex;
   justify-content: center;
+  align-items: center;
+  position: relative;
   flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 30px;
+}
+
+.acciones-izquierda {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.boton-tema {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 44px !important;
+  min-width: 44px !important;
+  height: 44px;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.boton-tema .mat-icon {
+  margin: 0 !important;
+  width: 24px;
+  height: 24px;
+  font-size: 24px;
+  line-height: 24px;
 }
 
 h2 {
@@ -17,46 +49,190 @@ h2 {
   margin-bottom: 10px;
 }
 
-.cantidad {
-  text-align: center;
-  margin-bottom: 24px;
+.separador-catalogo {
+  border: none;
+  height: 1px;
+  background-color: #000000;
+  margin: 24px 0;
 }
 
 .lista-tarjetas {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 20px;
+  align-items: stretch;
 }
 
 .tarjeta-videojuego {
-  height: 100%;
-}
-
-mat-card-header {
-  margin-bottom: 12px;
-}
-
-.acciones-tarjeta {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 16px;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+ .contenedor-imagen {
+  width: 100%;
+  min-height: 200px;
+  max-height: 350px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.imagen-videojuego {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 350px;
+  object-fit: contain;
+  object-position: center;
 }
 
 mat-card-header {
   justify-content: center;
   text-align: center;
+  padding: 16px 16px 8px;
 }
 
 mat-card-title {
   text-align: center;
   width: 100%;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+}
+
+mat-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 8px 16px 16px;
+}
+
+.etiquetas {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.etiqueta {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  background-color: #e0e0e0;
+  color: #333333;
+}
+
+.etiqueta-genero {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.etiqueta-plataforma {
+  background-color: #e0e7ff;
+  color: #3730a3;
+}
+
+.etiqueta-clasificacion {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.contenedor-descripcion {
+  margin-bottom: 12px;
+}
+
+.descripcion {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.descripcion.expandida {
+  display: block;
+  overflow: visible;
+}
+
+.boton-ver-mas {
+  border: none;
+  background: none;
+  color: #3f51b5;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 3px 0;
+  cursor: pointer;
+}
+
+.boton-ver-mas:hover {
+  text-decoration: underline;
+}
+
+body.modo-oscuro .boton-ver-mas {
+  color: #90caf9;
+}
+
+.precio {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 8px 0 12px;
 }
 
 .acciones-tarjeta {
   display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
   gap: 10px;
-  margin-top: 16px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.acciones-tarjeta button,
+.acciones-tarjeta a {
+  flex: 1;
+  min-width: 0;
+}
+
+.boton-eliminar {
+  background-color: #fce4e4 !important;
+  color: #b71c1c !important;
+}
+
+body.modo-oscuro .etiqueta {
+  background-color: #34465d;
+  color: #ffffff;
+}
+
+body.modo-oscuro .etiqueta-genero {
+  background-color: #24466b;
+}
+
+body.modo-oscuro .etiqueta-plataforma {
+  background-color: #393b70;
+}
+
+body.modo-oscuro .etiqueta-clasificacion {
+  background-color: #69501f;
+}
+
+body.modo-oscuro .boton-eliminar {
+  background-color: #542b31 !important;
+  color: #ffb4ab !important;
+}
+
+@media (max-width: 600px) {
+  .barra-acciones {
+    padding-top: 50px;
+  }
+
+  .acciones-tarjeta {
+    gap: 6px;
+  }
 }
